@@ -111,7 +111,7 @@ public class CustomerTest {
     @Test
     public void setPriceCode(){ // coverage
         // arrange
-        Movie movie = new Movie(TITLE, Movie.NEW_RELEASE); // +2
+        Movie movie = getMovie(Movie.NEW_RELEASE); // +2
         movie.setPriceCode(Movie.REGULAR); // 신간 끝났음 +1
         customer.addRental(createRentalFor(3, movie.getPriceCode()));
 
@@ -124,8 +124,20 @@ public class CustomerTest {
     }
 
     private static Rental createRentalFor(int daysRented, int priceCode) {
-        Movie movie = new Movie(TITLE, priceCode);
+        Movie movie = getMovie(priceCode);
         return new Rental(movie, daysRented);
     }
 
+    private static Movie getMovie(int priceCode) {
+        switch (priceCode) {
+            case Movie.REGULAR:
+                return new RegularMovie(TITLE);
+            case Movie.NEW_RELEASE:
+                return new NewReleaseMovie(TITLE);
+            case Movie.CHILDRENS:
+                return new ChildrenMovie(TITLE);
+            default:
+                return null;
+        }
+    }
 }
