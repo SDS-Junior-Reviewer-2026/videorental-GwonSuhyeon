@@ -108,11 +108,6 @@ public class CustomerTest {
                 "You earned 4 frequent renter pointers", customer.statement());
     }
 
-    private static Rental createRentalFor(int daysRented, int priceCode) {
-        Movie movie = new Movie(TITLE, priceCode);
-        return new Rental(movie, daysRented);
-    }
-
     @Test
     public void setPriceCode(){ // coverage
         // arrange
@@ -126,6 +121,11 @@ public class CustomerTest {
                 "Amount owed is 3.5\n" +
                 "You earned 1 frequent renter pointers", customer.statement());
 
+    }
+
+    private static Rental createRentalFor(int daysRented, int priceCode) {
+        Movie movie = new Movie(TITLE, priceCode);
+        return new Rental(movie, daysRented);
     }
 
 }
