@@ -4,158 +4,128 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
 public class CustomerTest {
+    private static final String NAME = "NAME_NOT_IMPORTANT";
+    private static final String TITLE = "TITLE_NOT_IMPORTANT";
+
+    Customer customer = new Customer(NAME);
+
     @Test
     public void returnNewCustomer() {
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        assertNotEquals(customer, null);
+        assertNotEquals(null, customer);
     }
 
     @Test
     public void statementForNoRental(){
-        // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-
-        // act
-        String statement = customer.statement();
-
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "Amount owed is 0.0\n" +
-                "You earned 0 frequent renter pointers", statement);
+                "You earned 0 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForRegularMovieRentalForLessThan3Days(){
         // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie movie = new Movie("TITLE_NOT_IMPORTANT", Movie.REGULAR);
-        int daysRented = 2;
-        Rental rental = new Rental(movie, daysRented);
-        customer.addRental(rental);
-
-        // act
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(2, Movie.REGULAR));
 
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t2.0(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 2.0\n" +
-                "You earned 1 frequent renter pointers", statement);
+                "You earned 1 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForRegularMovieRentalForMoreThan2Days(){
         // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie movie = new Movie("TITLE_NOT_IMPORTANT", Movie.REGULAR);
-        int daysRented = 3;
-        Rental rental = new Rental(movie, daysRented);
-        customer.addRental(rental);
-
-        // act
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(3, Movie.REGULAR));
 
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t3.5(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 3.5\n" +
-                "You earned 1 frequent renter pointers", statement);
+                "You earned 1 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForNewReleaseMovie(){
         // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie movie = new Movie("TITLE_NOT_IMPORTANT", Movie.NEW_RELEASE);
-        int daysRented = 1;
-        Rental rental = new Rental(movie, daysRented);
-        customer.addRental(rental);
-
-        // act
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(1, Movie.NEW_RELEASE));
 
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t3.0(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 3.0\n" +
-                "You earned 1 frequent renter pointers", statement);
+                "You earned 1 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForChildrensMovieRentalMoreThan3Days(){
         // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie movie = new Movie("TITLE_NOT_IMPORTANT", Movie.CHILDRENS);
-        int daysRented = 4;
-        Rental rental = new Rental(movie, daysRented);
-        customer.addRental(rental);
-
-        // act
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(4, Movie.CHILDRENS));
 
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t3.0(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 3.0\n" +
-                "You earned 1 frequent renter pointers", statement);
+                "You earned 1 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForChildrensMovieRentalLessThan4Days(){
         // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie movie = new Movie("TITLE_NOT_IMPORTANT", Movie.CHILDRENS);
-        int daysRented = 3;
-        Rental rental = new Rental(movie, daysRented);
-        customer.addRental(rental);
-
-        // act
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(3, Movie.CHILDRENS));
 
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t1.5(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 1.5\n" +
-                "You earned 1 frequent renter pointers", statement);
+                "You earned 1 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForNewReleaseMovieRentalMoreThan1Day(){
         // arrange
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie movie = new Movie("TITLE_NOT_IMPORTANT", Movie.NEW_RELEASE);
-        int daysRented = 2;
-        Rental rental = new Rental(movie, daysRented);
-        customer.addRental(rental);
-
-        // act
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(2, Movie.NEW_RELEASE));
 
         // assert
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t6.0(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 6.0\n" +
-                "You earned 2 frequent renter pointers", statement);
+                "You earned 2 frequent renter pointers", customer.statement());
     }
 
     @Test
     public void statementForFewMovieRental(){
-        Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        Movie regularMovie = new Movie("TITLE_NOT_IMPORTANT", Movie.REGULAR);
-        Movie newReleaseMovie = new Movie("TITLE_NOT_IMPORTANT", Movie.NEW_RELEASE);
-        Movie childrensMovie = new Movie("TITLE_NOT_IMPORTANT", Movie.CHILDRENS);
-        customer.addRental(new Rental(regularMovie, 1));
-        customer.addRental(new Rental(newReleaseMovie, 4));
-        customer.addRental(new Rental(childrensMovie, 4));
-
-        String statement = customer.statement();
+        customer.addRental(createRentalFor(1, Movie.REGULAR));
+        customer.addRental(createRentalFor(4, Movie.NEW_RELEASE));
+        customer.addRental(createRentalFor(4, Movie.CHILDRENS));
 
         assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
                 "\t2.0(TITLE_NOT_IMPORTANT)\n" +
                 "\t12.0(TITLE_NOT_IMPORTANT)\n" +
                 "\t3.0(TITLE_NOT_IMPORTANT)\n" +
                 "Amount owed is 17.0\n" +
-                "You earned 4 frequent renter pointers", statement);
+                "You earned 4 frequent renter pointers", customer.statement());
+    }
+
+    private static Rental createRentalFor(int daysRented, int priceCode) {
+        Movie movie = new Movie(TITLE, priceCode);
+        return new Rental(movie, daysRented);
+    }
+
+    @Test
+    public void setPriceCode(){ // coverage
+        // arrange
+        Movie movie = new Movie(TITLE, Movie.NEW_RELEASE); // +2
+        movie.setPriceCode(Movie.REGULAR); // 신간 끝났음 +1
+        customer.addRental(createRentalFor(3, movie.getPriceCode()));
+
+        // assert
+        assertEquals("Rental Record for NAME_NOT_IMPORTANT\n" +
+                "\t3.5(TITLE_NOT_IMPORTANT)\n" +
+                "Amount owed is 3.5\n" +
+                "You earned 1 frequent renter pointers", customer.statement());
+
     }
 
 }
