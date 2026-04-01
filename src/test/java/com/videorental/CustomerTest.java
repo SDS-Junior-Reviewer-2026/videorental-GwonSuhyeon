@@ -7,7 +7,7 @@ public class CustomerTest {
     @Test
     public void returnNewCustomer() {
         Customer customer = new Customer("NAME_NOT_IMPORTANT");
-        assertNotEquals(customer, null);
+        assertNotEquals(null, customer);
     }
 
     @Test
